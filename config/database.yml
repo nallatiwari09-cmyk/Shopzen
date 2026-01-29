@@ -1,15 +1,19 @@
+# frozen_string_literal: true
+
 default: &default
   adapter: postgresql
   encoding: unicode
   pool: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+  # Use DATABASE_URL when present (docker-compose uses DATABASE_URL in env)
   url: <%= ENV['DATABASE_URL'] %>
 
 development:
   <<: *default
+  database: shopzen_development
 
 test:
   <<: *default
-  url: <%= ENV.fetch('DATABASE_URL_TEST', 'postgres://postgres:password@db:5432/shopzen_test') %>
+  database: shopzen_test
 
 production:
   <<: *default

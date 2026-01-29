@@ -1,0 +1,10 @@
+log/*
+tmp/*
+vendor/bundle
+node_modules
+.bundle
+.bundle_cache
+.git
+.DS_Store
+.bundle
+.env
